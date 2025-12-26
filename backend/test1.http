@@ -1,0 +1,96 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NGJmMThiMjI3OGU3M2RhMzVmOTZmZCIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc2NjY1ODc0MiwiZXhwIjoxNzY2NzQ1MTQyfQ.zkWrq4-xRj0nvXEACHbE08ec-a0D_-uheFU9D2L-jWo
+//@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NGQxM2UyNGRmZWQ3YmMzNDIzMDRmZCIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjY2NTkwOTEsImV4cCI6MTc2Njc0NTQ5MX0.EURry7-ePuDHMQTHuwh5EgYbFdf8Ip82byuBF2mjZfM
+############################################
+### 🔐 LOGIN AS ADMIN
+############################################
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin1234"
+}
+
+############################################
+### 👨‍⚕️ CREATE DOCTOR USER
+############################################
+POST http://localhost:5000/api/auth/create-user
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "username": "doctor1",
+  "password": "doctor123",
+  "role": "DOCTOR"
+}
+
+############################################
+### 👨‍⚕️ LOGIN AS DOCTOR
+############################################
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "doctor1",
+  "password": "doctor123"
+}
+
+
+############################################
+### CREATE BILL
+############################################
+POST http://localhost:5000/api/billing/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "patientId": "AEH-001",
+  "patientName": "Ravi Kumar",
+  "age": 55,
+  "amount": 12000
+}
+
+
+############################################
+### MARK BILL AS PAID (CREATES OT TRACKING)
+############################################
+POST http://localhost:5000/api/billing/mark-paid
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "billId": "694d18f6fbb3c92cbbc64e7e"
+}
+
+############################################
+### 🏥 FIRST OT SCAN (WAITING → DAYCARE_PRE_IN)
+############################################
+POST http://localhost:5000/api/ot/scan/AEH-001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "remarks": "Patient moved to daycare pre-op"
+}
+############################################
+### SECOND OT SCAN (DAYCARE_PRE_IN → DAYCARE_PRE_OUT)
+############################################
+POST http://localhost:5000/api/ot/scan/AEH-001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "remarks": "Daycare pre-op completed"
+}
+
+############################################
+### OT TIMELINE VIEW
+############################################
+GET http://localhost:5000/api/ot/timeline/AEH-001
+Authorization: Bearer {{token}}
+
+
+############
+
+GET http://localhost:5000/api/admin/users
+Authorization: Bearer {{token}}
